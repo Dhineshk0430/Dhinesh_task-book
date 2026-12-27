@@ -1141,7 +1141,7 @@ const rawSubjects = [
   },
 
   // =========================================================================
-  // SECTION 2: BACKEND / MERN BATCH (18 Tasks)
+  // SECTION 2: BACKEND / MERN BATCH (19 Tasks)
   // =========================================================================
   {
     id: "be-javascript",
@@ -1459,6 +1459,24 @@ const rawSubjects = [
           "Append records with id: Date.now(), reset inputs, and trigger alert on Add Task",
         ],
         expectedOutput: "Two-page React app linking Task 1 and Task 2",
+      },
+      {
+        dayLabel: "Day 11",
+        title: "Register, Login Validation & LocalStorage Dashboard",
+        description:
+          "Combined React Router navigation, user registration persisted in localStorage, credential validation with .find(), and a Dashboard reading the logged-in user via JSON.parse().",
+        difficulty: "Intermediate",
+        status: "Completed",
+        taskType: "Practical",
+        liveUrl: `${BASE_LIVE}/tasks/be/react/day11/index.html`,
+        sourceUrl:
+          "https://github.com/Dhineshk0430/Dhineshk0430-Mern_backend_React_Dhineshkumar/tree/main/Day11/authapp",
+        requirements: [
+          "Collect userName, userEmail, and userPassword and persist array in localStorage",
+          "Validate Login credentials against stored array using .find()",
+          "Read and parse stored user with localStorage.getItem() & JSON.parse() on Dashboard",
+        ],
+        expectedOutput: "Working Register, Login & Dashboard auth flow",
       },
       {
         dayLabel: "Test",
