@@ -1,0 +1,151 @@
+/* ==========================================================================
+   StudyDesk — Full-Bleed Photorealistic Study Room & Wooden Desk Scene
+   ========================================================================== */
+
+.study-room-bg {
+  background: #1a130e;
+}
+
+/* Upper Study Wall Plaster Backdrop */
+.study-wall-surface {
+  background-color: #c8bfb2;
+  background-image:
+    radial-gradient(
+      ellipse 70% 90% at 22% 55%,
+      rgba(255, 241, 214, 0.72) 0%,
+      rgba(210, 198, 182, 0.35) 55%,
+      rgba(128, 114, 98, 0.6) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(82, 70, 58, 0.25) 0%,
+      rgba(255, 248, 236, 0.1) 65%,
+      rgba(24, 15, 8, 0.38) 100%
+    );
+}
+
+/* Full-bleed Angled Wooden Tabletop Surface */
+.desk-camera-stage {
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+}
+
+.desk-tabletop-full {
+  background-color: #54311a;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(18, 9, 4, 0.45) 0%,
+      rgba(68, 38, 18, 0.05) 14%,
+      rgba(45, 24, 10, 0.05) 84%,
+      rgba(16, 8, 3, 0.42) 100%
+    ),
+    url("/textures/desk-wood.jpg");
+  background-size: 100% 100%, cover;
+  background-position: center top;
+  box-shadow:
+    inset 0 12px 30px rgba(0, 0, 0, 0.45),
+    inset 0 -16px 32px rgba(0, 0, 0, 0.36);
+}
+
+/* Dynamic Desk Lamp Illumination Cones (ON vs OFF) */
+.lamp-warm-cone {
+  background:
+    radial-gradient(
+      ellipse 56% 78% at 24% 40%,
+      rgba(255, 224, 154, 0.36) 0%,
+      rgba(255, 192, 98, 0.2) 34%,
+      rgba(218, 138, 52, 0.08) 64%,
+      transparent 90%
+    );
+  mix-blend-mode: screen;
+}
+
+.lamp-ambient-dim {
+  background: radial-gradient(
+    ellipse 85% 80% at 45% 48%,
+    rgba(20, 16, 20, 0.1) 0%,
+    rgba(10, 8, 12, 0.46) 72%,
+    rgba(6, 4, 8, 0.68) 100%
+  );
+}
+
+/* Brushed Aluminum Laptop Surfaces */
+.laptop-metal-shell {
+  background-color: #6b6f78;
+  background-image:
+    linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(210, 215, 224, 0.08) 42%,
+      rgba(35, 38, 44, 0.38) 100%
+    ),
+    url("/textures/metal.jpg");
+  background-size: 100% 100%, 260px 260px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.45),
+    0 14px 28px rgba(0, 0, 0, 0.65);
+}
+
+.laptop-keyboard-deck {
+  background: linear-gradient(180deg, #3e424b 0%, #2c3038 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle Hover Tooltip on Desk Objects */
+.desk-tooltip {
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.desk-object-group:hover .desk-tooltip,
+.desk-object-group:focus-visible .desk-tooltip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Full-viewport study desk stage: fills screen edge-to-edge on desktop/laptop with zero scroll or side gaps */
+.desk-stage-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 768px) {
+  .desk-stage-frame {
+    width: 100%;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-aspect-ratio: 5/4) {
+  .desk-stage-frame {
+    width: calc(100dvh * 16 / 9);
+    height: 100dvh;
+  }
+}
+
+/* Equalizer Visualizer Bar Animation */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-anim {
+  transform-origin: bottom;
+  animation: eqPulse 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-anim {
+    animation: none !important;
+  }
+}
