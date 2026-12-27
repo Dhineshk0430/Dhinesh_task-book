@@ -5,6 +5,7 @@ import Laptop from "./Laptop";
 import PhotoFrame from "./PhotoFrame";
 import MobileMusicPlayer from "./MobileMusicPlayer";
 import PenBox from "./PenBox";
+import GamingConsole from "./GamingConsole";
 
 const NOTEBOOK_BOX = { left: 18.8, top: 42.4, width: 33.4, height: 48.2 };
 
@@ -136,12 +137,15 @@ export default function StudyDesk({
 
         {/* F. Wooden "Dream Big" Pen Box (Lower-Right) */}
         <PenBox />
+
+        {/* G. Upright Retro Handheld Gaming Console (Upper-Right Desk) */}
+        <GamingConsole />
       </div>
 
       {/* Mobile Portrait Helper Hint */}
       <div className="px-4 py-2 text-center md:hidden">
         <p className="font-hand-patrick text-xs text-amber-100/80">
-          Tap the Lamp, Notebook, Photo Frame, Laptop, or Phone to interact
+          Tap the Lamp, Notebook, Photo, Laptop, Phone, Pen Box, or Game Pad
         </p>
       </div>
     </div>

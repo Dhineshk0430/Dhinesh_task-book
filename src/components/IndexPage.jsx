@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -166,6 +167,7 @@ export default function IndexPage({
 
   const navRef = useRef(null);
   const [canScrollDown, setCanScrollDown] = useState(false);
+  const [expandedSubjectId, setExpandedSubjectId] = useState(null);
 
   const checkScroll = useCallback(() => {
     const el = navRef.current;
@@ -194,20 +196,12 @@ export default function IndexPage({
       window.removeEventListener("resize", checkScroll);
       ro?.disconnect();
     };
-  }, [checkScroll, sectionEntries.length]);
+  }, [checkScroll, sectionEntries.length, expandedSubjectId]);
 
   const handleScrollDownHint = () => {
     const el = navRef.current;
     if (!el) return;
     el.scrollBy({ top: 140, behavior: "smooth" });
-  };
-
-  const getCompletedCount = (subjectId) => {
-    const subj = subjects.find((s) => s.id === subjectId);
-    if (!subj) return 0;
-    return subj.tasks.filter(
-      (t) => (tasksStatusMap[t.id] ?? t.status) === "Completed"
-    ).length;
   };
 
   const formatRange = (start, end) =>
@@ -268,40 +262,104 @@ export default function IndexPage({
           className="flex-1 space-y-1 overflow-y-auto pl-6 pr-1 pb-2 notebook-scroll sm:pl-8"
         >
           {sectionEntries.map((entry, idx) => {
-            const completed = getCompletedCount(entry.id);
+            const subject = subjects.find((s) => s.id === entry.id);
+            const subjectTasks = subject?.tasks || [];
+            const completed = subjectTasks.filter(
+              (t) => (tasksStatusMap[t.id] ?? t.status) === "Completed"
+            ).length;
+            const isExpanded = expandedSubjectId === entry.id;
             const tilt = idx % 2 === 0 ? "-0.3deg" : "0.3deg";
+
             return (
-              <button
-                key={entry.id}
-                type="button"
-                onClick={() => onSelectSubject(entry.startPage)}
-                style={{ transform: `rotate(${tilt})` }}
-                className="group flex w-full items-baseline gap-2 rounded px-1.5 py-0.5 text-left transition-all duration-150 hover:bg-amber-200/45 focus:bg-amber-200/45 focus:outline-none sm:py-1"
-              >
-                <span className="font-hand-shadows w-5 shrink-0 text-xs text-[#9f2525]/80">
-                  {String(idx + 1).padStart(2, "0")}.
-                </span>
+              <div key={entry.id}>
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() =>
+                    setExpandedSubjectId((prev) =>
+                      prev === entry.id ? null : entry.id
+                    )
+                  }
+                  style={{ transform: `rotate(${tilt})` }}
+                  className={`group flex w-full items-baseline gap-2 rounded px-1.5 py-0.5 text-left transition-all duration-150 focus:outline-none sm:py-1 ${
+                    isExpanded
+                      ? "bg-amber-200/55"
+                      : "hover:bg-amber-200/45 focus:bg-amber-200/45"
+                  }`}
+                >
+                  <span className="font-hand-shadows w-5 shrink-0 text-xs text-[#9f2525]/80">
+                    {String(idx + 1).padStart(2, "0")}.
+                  </span>
 
-                <span className="font-hand-kalam shrink-0 text-base font-semibold text-[#1a3263] transition-colors group-hover:text-[#9f2525] sm:text-lg">
-                  {entry.name}
-                </span>
+                  <span className="font-hand-kalam shrink-0 text-base font-semibold text-[#1a3263] transition-colors group-hover:text-[#9f2525] sm:text-lg">
+                    {entry.name}
+                  </span>
 
-                <span className="font-hand-patrick hidden shrink-0 text-xs text-[#575249]/85 sm:inline">
-                  ({completed}/{entry.taskCount})
-                </span>
+                  <span className="font-hand-patrick hidden shrink-0 text-xs text-[#575249]/85 sm:inline">
+                    ({completed}/{entry.taskCount})
+                  </span>
 
-                {/* Dotted leader connecting subject name to page range */}
-                <span
-                  aria-hidden="true"
-                  className="mx-1 flex-1 border-b-2 border-dotted border-[#1a3263]/35"
-                />
+                  {/* Dotted leader connecting subject name to page range */}
+                  <span
+                    aria-hidden="true"
+                    className="mx-1 flex-1 border-b-2 border-dotted border-[#1a3263]/35"
+                  />
 
-                <span className="font-hand-caveat shrink-0 text-lg font-bold text-[#1e2024] sm:text-xl">
-                  {formatRange(entry.startPage, entry.endPage)}
-                </span>
+                  <span className="font-hand-caveat shrink-0 text-lg font-bold text-[#1e2024] sm:text-xl">
+                    {formatRange(entry.startPage, entry.endPage)}
+                  </span>
 
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#9f2525] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-              </button>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 text-[#9f2525] transition-transform duration-200 ${
+                      isExpanded ? "rotate-180 opacity-100" : "opacity-65 group-hover:opacity-100"
+                    }`}
+                  />
+                </button>
+
+                {/* Expanded Day List under Selected Topic */}
+                <AnimatePresence initial={false}>
+                  {isExpanded && subjectTasks.length > 0 && (
+                    <motion.div
+                      key={`${entry.id}-days`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: "easeOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-1 mb-2 ml-4 space-y-0.5 border-l-2 border-dashed border-[#9f2525]/35 pl-2.5 sm:ml-6">
+                        {subjectTasks.map((task) => (
+                          <button
+                            key={task.id}
+                            type="button"
+                            onClick={() => onSelectSubject(task.page)}
+                            className="group/day flex w-full items-baseline gap-1.5 rounded px-1.5 py-0.5 text-left transition hover:bg-amber-200/50 focus:bg-amber-200/50 focus:outline-none"
+                          >
+                            <span className="font-hand-kalam shrink-0 text-xs font-bold text-[#9f2525]">
+                              {task.dayLabel}
+                            </span>
+
+                            <span className="font-hand-patrick min-w-0 truncate text-xs text-[#1a3263] group-hover/day:text-[#9f2525] sm:text-[13px]">
+                              — {task.title}
+                            </span>
+
+                            <span
+                              aria-hidden="true"
+                              className="mx-1 hidden flex-1 border-b border-dotted border-[#1a3263]/25 sm:block"
+                            />
+
+                            <span className="font-hand-caveat ml-auto shrink-0 text-sm font-bold text-[#1e2024]">
+                              p.{task.page}
+                            </span>
+
+                            <ArrowRight className="h-3 w-3 shrink-0 text-[#9f2525] opacity-0 transition-all group-hover/day:translate-x-0.5 group-hover/day:opacity-100" />
+                          </button>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
 
@@ -380,7 +438,7 @@ export default function IndexPage({
       {/* Handwritten footer & Page Number */}
       <div className="relative z-10 mt-1.5 flex items-center justify-between pl-6 pr-7 pt-1.5 sm:pl-8">
         <span className="font-hand-shadows text-xs text-[#575249]">
-          Click any topic to jump to its page
+          Click a topic to view days, then click a day to flip
         </span>
         <span
           className={`font-hand-caveat text-xl font-bold text-[#1a3263] ${
