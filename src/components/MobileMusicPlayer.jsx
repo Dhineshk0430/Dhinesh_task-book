@@ -20,8 +20,8 @@ const SCREEN_H = 344;
 // Aligns flush against the inner edge of the metallic smartphone frame on all 4 sides
 const SCREEN_CORNERS = [
   [827 / 1344, 505 / 756], // Top-Left
-  [982 / 1344, 515 / 756], // Top-Right
-  [951 / 1344, 702 / 756], // Bottom-Right
+  [984 / 1344, 515 / 756], // Top-Right
+  [958 / 1344, 703 / 756], // Bottom-Right
   [770 / 1344, 687 / 756], // Bottom-Left
 ];
 
@@ -314,16 +314,20 @@ export default function MobileMusicPlayer({ stageRef }) {
           onMouseEnter={() => setIsPhoneHovered(true)}
           onMouseLeave={() => setIsPhoneHovered(false)}
           aria-label="Interactive Smartphone Music Player"
-          className="absolute top-0 left-0 z-20 cursor-pointer overflow-hidden rounded-[17px] border-[3.5px] border-[#05060c] bg-[#05060c] text-white select-none"
+          className="absolute top-0 left-0 z-20 cursor-pointer overflow-hidden border-[2.5px] border-[#05060c] bg-[#05060c] text-white select-none"
           style={{
             width: `${SCREEN_W}px`,
             height: `${SCREEN_H}px`,
+            borderRadius: "10px / 16px",
             transformOrigin: "0 0",
             transform: screenMatrix,
           }}
         >
           {/* Inner OLED Display */}
-          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[13.5px] bg-gradient-to-b from-[#090c1a] via-[#0f142c] to-[#060812] px-3 pt-2 pb-2 shadow-[inset_0_0_14px_rgba(0,0,0,0.85)]">
+          <div
+            className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#090c1a] via-[#0f142c] to-[#060812] px-3 pt-2 pb-2 shadow-[inset_0_0_14px_rgba(0,0,0,0.85)]"
+            style={{ borderRadius: "8px / 13px" }}
+          >
             {/* Top Status Bar & Flush Notch */}
             <div className="relative flex items-center justify-between pt-0.5 text-[9.5px] text-white/80">
               <span className="font-semibold tracking-tight">19:52</span>
