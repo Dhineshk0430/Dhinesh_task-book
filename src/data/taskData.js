@@ -1141,7 +1141,7 @@ const rawSubjects = [
   },
 
   // =========================================================================
-  // SECTION 2: BACKEND / MERN BATCH (19 Tasks)
+  // SECTION 2: BACKEND / MERN BATCH (20 Tasks)
   // =========================================================================
   {
     id: "be-javascript",
@@ -1477,6 +1477,25 @@ const rawSubjects = [
           "Read and parse stored user with localStorage.getItem() & JSON.parse() on Dashboard",
         ],
         expectedOutput: "Working Register, Login & Dashboard auth flow",
+      },
+      {
+        dayLabel: "Day 12",
+        title: "useEffect Dependency Array, Timers & Cleanup (Tasks 1–5)",
+        description:
+          "Built 5 interactive React useEffect exercises: dependency array count logging, effect without dependency array, setInterval timer with clearInterval cleanup, setTimeout 3s one-time log with clearTimeout cleanup, and combined counter + interval cleanup.",
+        difficulty: "Intermediate",
+        status: "Completed",
+        taskType: "Practical",
+        liveUrl: `${BASE_LIVE}/tasks/be/react/day12/index.html`,
+        sourceUrl:
+          "https://github.com/Dhineshk0430/Dhineshk0430-Mern_backend_React_Dhineshkumar/tree/main/Day12/taskapp",
+        requirements: [
+          "Task 1 & 2: Log count with [count] dependency array vs unconditional render effect",
+          "Task 3: Run 1000ms setInterval counter and clean up with clearInterval(timerId)",
+          "Task 4: Run 3000ms setTimeout message and cancel with clearTimeout(timeoutId) on unmount",
+          "Task 5: Combine [count] logger useEffect and [] interval timer cleanup in one component",
+        ],
+        expectedOutput: "Interactive 5-Task useEffect & Cleanup Lab",
       },
       {
         dayLabel: "Test",
